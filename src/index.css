@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --font-sans: "Bricolage Grotesque", system-ui, sans-serif; }
+body { @apply bg-slate-100 text-slate-900; }
+.field { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:outline-2 focus:outline-indigo-600; }
+.panel { @apply rounded-lg bg-white p-5; }
