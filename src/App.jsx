@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ExpenseForm from './components/ExpenseForm'
 import Filters from './components/Filters'
 import Breakdown from './components/Breakdown'
+import CategoryBar from './components/CategoryBar'
 import ExpenseList from './components/ExpenseList'
 import useExpenses from './useExpenses'
 import { format, sum } from './utils'
@@ -39,6 +40,7 @@ export default function App() {
         <ExpenseForm onAdd={addExpense} />
         <div className="min-w-0 space-y-5">
           <Breakdown expenses={inRange} selected={category} onSelect={(c) => setFilter('category', c)} />
+          <CategoryBar expenses={inRange} />
           <Filters filters={filters} onChange={setFilter} onClear={() => setFilters(NO_FILTERS)} />
           <ExpenseList expenses={visible} grouped={sort === 'recent'} onDelete={deleteExpense} />
         </div>
