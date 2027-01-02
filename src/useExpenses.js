@@ -22,9 +22,13 @@ export default function useExpenses() {
     }
   }, [expenses])
 
-  const addExpense = (expense) =>
+   const addExpense = (expense) =>
     setExpenses((list) => [{ ...expense, id: crypto.randomUUID(), createdAt: Date.now() }, ...list])
+
   const deleteExpense = (id) => setExpenses((list) => list.filter((e) => e.id !== id))
 
-  return { expenses, addExpense, deleteExpense }
+  const updateExpense = (updated) =>
+    setExpenses((list) => list.map((e) => (e.id === updated.id ? updated : e)))
+
+  return { expenses, addExpense, deleteExpense, updateExpense }
 }

@@ -4,7 +4,7 @@ const label = (date) =>
   date === today() ? 'Today'
     : new Date(`${date}T00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
-export default function ExpenseList({ expenses, grouped, onDelete }) {
+export default function ExpenseList({ expenses, grouped, onDelete, onEdit }) {
   if (!expenses.length) return <p className="panel text-slate-500">No expenses to show. Add one or clear your filters.</p>
 
   // Input is already sorted, so insertion order keeps groups in order
@@ -26,6 +26,7 @@ export default function ExpenseList({ expenses, grouped, onDelete }) {
               <p className="text-sm text-slate-500">{e.category}{!grouped && `, ${label(e.date)}`}</p>
             </div>
             <span className="tabular-nums">{format(e.amount)}</span>
+            <button onClick={() => onEdit(e.id)} className="text-sm text-indigo-700 hover:underline">Edit</button>
             <button onClick={() => window.confirm('Delete this expense?') && onDelete(e.id)}
               className="text-sm text-red-700 hover:underline">Delete</button>
           </li>

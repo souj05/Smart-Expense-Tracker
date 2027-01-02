@@ -10,12 +10,14 @@ import { format, sum } from './utils'
 const NO_FILTERS = { search: '', category: '', from: '', to: '', min: '', max: '', sort: 'recent' }
 
 export default function App() {
-  const { expenses, addExpense, deleteExpense } = useExpenses()
+  const { expenses, addExpense, deleteExpense, updateExpense } = useExpenses()
+  const [editingId, setEditingId] = useState(null)
+  const editing = expenses.find((e) => e.id === editingId)
   const [filters, setFilters] = useState(NO_FILTERS)
   const setFilter = (key, value) => setFilters((f) => ({ ...f, [key]: value }))
 
   const { search, category, from, to, min, max, sort } = filters
-  // Everything except category, so the chart keeps showing the full distribution
+  // Everything except category, so the charts keep showing the full distribution
   const inRange = expenses.filter((e) =>
     e.note.toLowerCase().includes(search.trim().toLowerCase()) &&
     (!from || e.date >= from) && (!to || e.date <= to) &&
@@ -37,12 +39,18 @@ export default function App() {
         </p>
       </header>
       <div className="grid items-start gap-5 md:grid-cols-[300px_1fr]">
-        <ExpenseForm onAdd={addExpense} />
+        <ExpenseForm
+          key={editing?.id ?? 'new'}
+          editing={editing}
+          onAdd={addExpense}
+          onSave={(expense) => { updateExpense(expense); setEditingId(null) }}
+          onCancel={() => setEditingId(null)}
+        />
         <div className="min-w-0 space-y-5">
           <Breakdown expenses={inRange} selected={category} onSelect={(c) => setFilter('category', c)} />
           <CategoryBar expenses={inRange} />
           <Filters filters={filters} onChange={setFilter} onClear={() => setFilters(NO_FILTERS)} />
-          <ExpenseList expenses={visible} grouped={sort === 'recent'} onDelete={deleteExpense} />
+          <ExpenseList expenses={visible} grouped={sort === 'recent'} onDelete={deleteExpense} onEdit={setEditingId} />
         </div>
       </div>
     </main>
